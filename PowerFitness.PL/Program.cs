@@ -1,3 +1,4 @@
+using PowerFitness.BLL.Services.AttachmentService;
 using PowerFitness.BLL.Services.Classes;
 using PowerFitness.BLL.Services.Interfaces;
 using PowerFitness.DAL.Data.Contexts;
@@ -25,7 +26,10 @@ namespace PowerFitness.PL
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IBookingRepository, BookingRepository>();
+            builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
 
             var app = builder.Build();
 

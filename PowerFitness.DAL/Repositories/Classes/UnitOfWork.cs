@@ -12,7 +12,12 @@ namespace PowerFitness.DAL.Repositories.Classes
         public UnitOfWork(PowerFitnessDbContext dbContext)
         {
             _dbContext = dbContext;
+            MembershipRepository = new MembershipRepository(dbContext);
+            BookingRepository = new BookingRepository(dbContext);
         }
+
+        public IMembershipRepository MembershipRepository { get; }
+        public IBookingRepository BookingRepository { get; }
 
         public IGenericRepository<TEntity> GetRepository<TEntity>() where TEntity : BaseEntity
         {
